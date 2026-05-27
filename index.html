@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tigris CFW | دجلة</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+body{
+background:#0b0b0b;
+overflow-x:hidden;
+color:white;
+}
+
+/* Background Glow */
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle at top,#d2b48c33,#000);
+z-index:-2;
+}
+
+/* Animated particles */
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* NAV */
+.nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+letter-spacing:2px;
+}
+
+.logo span{color:#22c55e}
+
+.nav small{
+color:#aaa;
+}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:140px 20px 80px;
+}
+
+.hero h1{
+font-size:70px;
+background:linear-gradient(90deg,#d2b48c,#ffffff,#22c55e);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:fade 2s ease-in-out;
+}
+
+.hero p{
+margin-top:15px;
+color:#ccc;
+font-size:18px;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* Buttons */
+.btns{
+margin-top:30px;
+}
+
+.btn{
+display:inline-block;
+padding:14px 28px;
+margin:10px;
+border-radius:12px;
+text-decoration:none;
+font-weight:bold;
+transition:0.3s;
+}
+
+.green{
+background:#22c55e;
+color:black;
+box-shadow:0 0 20px #22c55e55;
+}
+
+.green:hover{
+transform:scale(1.05);
+box-shadow:0 0 30px #22c55e99;
+}
+
+.dark{
+background:rgba(255,255,255,0.08);
+color:white;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.dark:hover{
+transform:scale(1.05);
+background:rgba(255,255,255,0.15);
+}
+
+/* CARDS */
+.section{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+padding:40px;
+}
+
+.card{
+width:260px;
+padding:25px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:15px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+border-color:#22c55e;
+box-shadow:0 0 25px #22c55e33;
+}
+
+.card h3{
+color:#22c55e;
+margin-bottom:10px;
+}
+
+/* FOOTER */
+.footer{
+text-align:center;
+padding:30px;
+color:#777;
+border-top:1px solid rgba(255,255,255,0.1);
+margin-top:50px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<canvas id="particles"></canvas>
+
+<div class="nav">
+<div class="logo">T<span>IGRIS</span></div>
+<small>Tigris CFW | دجلة</small>
+</div>
+
+<div class="hero">
+<h1>WELCOME TO TIGRIS</h1>
+<p>Premium FiveM Roleplay Experience | Economy | Police | Mafia | Real Life RP</p>
+
+<div class="btns">
+<a class="btn green" href="#">JOIN DISCORD</a>
+<a class="btn dark" href="#">ENTER SERVER</a>
+</div>
+</div>
+
+<div class="section">
+
+<div class="card">
+<h3>⚖ Rules</h3>
+<p>Strict but fair roleplay rules for real experience.</p>
+</div>
+
+<div class="card">
+<h3>🚓 Police System</h3>
+<p>Advanced law enforcement & realistic missions.</p>
+</div>
+
+<div class="card">
+<h3>💰 Economy</h3>
+<p>Balanced jobs, banking & business system.</p>
+</div>
+
+<div class="card">
+<h3>🌍 Community</h3>
+<p>Active players, events & daily RP stories.</p>
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 Tigris CFW | دجلة - All Rights Reserved
+</div>
+
+<script>
+// simple particles
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<80;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2,
+d:Math.random()*1
+});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="rgba(255,255,255,0.5)";
+
+for(let i=0;i<particles.length;i++){
+let p = particles[i];
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2,true);
+ctx.fill();
+
+p.y += p.d;
+if(p.y>canvas.height){
+p.y=0;
+p.x=Math.random()*canvas.width;
+}
+}
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
